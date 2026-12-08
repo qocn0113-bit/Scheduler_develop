@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ### 1. 유저 API<br>
 #### 1.1 유저 생성(회원가입)<br>
 | 항목 | 설명 |
@@ -104,3 +105,4 @@
 |Path Variable| `userId`(Long 필수)|
 |Response| `204 No Content`|
 |Error| `400 Bad Request`|
+
