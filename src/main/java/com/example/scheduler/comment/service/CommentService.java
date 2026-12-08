@@ -35,7 +35,9 @@ public class CommentService {
         return new CreateCommentResponse(
                 comment.getId(),
                 comment.getAuthor(),
-                comment.getContent());
+                comment.getContent(),
+                comment.getCreatedAt(),
+                comment.getModifiedAt());
     }
 
     @Transactional
@@ -48,7 +50,9 @@ public class CommentService {
                 .map(comment -> new GetCommentResponse(
                         comment.getId(),
                         comment.getAuthor(),
-                        comment.getContent()
+                        comment.getContent(),
+                        comment.getCreatedAt(),
+                        comment.getModifiedAt()
                 )).toList();
     }
 }
