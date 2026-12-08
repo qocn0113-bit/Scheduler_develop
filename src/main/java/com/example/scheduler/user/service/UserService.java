@@ -1,6 +1,8 @@
 package com.example.scheduler.user.service;
 
 import com.example.scheduler.config.PasswordEncoder;
+import com.example.scheduler.date.entity.Date;
+import com.example.scheduler.exception.DateNotFoundException;
 import com.example.scheduler.exception.DuplicateEmailException;
 import com.example.scheduler.exception.PasswordErrorException;
 import com.example.scheduler.exception.UserNotFoundException;
@@ -101,18 +103,16 @@ public class UserService {
     }
 
     @Transactional
-    public void delete(Long userId, DeleteUserRequest request) {
-        boolean existence = userRepository.existsById(userId);
-        if (!existence) {
-            throw new UserNotFoundException("존재하지 않는 유저입니다.");
-        }
-        User user = userRepository.findById(userId).orElseThrow(
-                () -> new UserNotFoundException("존재하지 않는 유저입니다.")
+    public void delete(SessionUser sessionUser, Long userId, DeleteUserRequest request) {
+        Long sessionUserId = sessionUser.getId();
+        User user = userRepository.findById(sessionUserId).orElseThrow(
+                () -> new UserNotFoundException("찾을 수 없습니다.")
         );
-        if (!request.getPassword().equals(user.getPassword())) {
+        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
             throw new PasswordErrorException("비밀번호가 옳지 않습니다.");
         }
         userRepository.deleteById(userId);
+
     }
 
 }
