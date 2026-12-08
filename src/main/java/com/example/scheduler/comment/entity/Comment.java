@@ -19,12 +19,13 @@ public class Comment extends BaseEntity {
     private String author;
     private String content;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "date_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "date_id", nullable = false)
     private Date date;
 
-    public Comment(String author, String content) {
+    public Comment(String author, String content, Date date) {
         this.author = author;
         this.content = content;
+        this.date = date;
     }
 }
