@@ -59,8 +59,9 @@ public class DateService {
     }
 
     @Transactional(readOnly = true)
-    public GetDateResponse findOne(Long dateId) {
-        Date date = dateRepository.findById(dateId).orElseThrow(
+    public GetDateResponse findOne(SessionUser sessionUser, Long dateId) {
+        Long userId = sessionUser.getId();
+        Date date = dateRepository.findByIdAndUserId(dateId, userId).orElseThrow(
                 () -> new DateNotFoundException("존재하지 않는 일정입니다.")
         );
         return new GetDateResponse(

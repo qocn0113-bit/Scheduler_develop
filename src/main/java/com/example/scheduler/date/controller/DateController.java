@@ -4,6 +4,7 @@ import com.example.scheduler.date.dto.*;
 import com.example.scheduler.date.service.DateService;
 import com.example.scheduler.user.dto.SessionUser;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.Session;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,15 +28,16 @@ public class DateController {
     @GetMapping("/dates")
     public ResponseEntity<List<GetDatesResponse>> getDates(
             @SessionAttribute("loginUser") SessionUser sessionUser
-            ) {
+    ) {
         return ResponseEntity.status(HttpStatus.OK).body(dateService.findAll(sessionUser));
     }
 
     @GetMapping("/dates/{dateId}")
     public ResponseEntity<GetDateResponse> getDate(
+            @SessionAttribute("loginUser") SessionUser sessionUser,
             @PathVariable Long dateId
-    ) {
-        return ResponseEntity.status(HttpStatus.OK).body(dateService.findOne(dateId));
+            ) {
+        return ResponseEntity.status(HttpStatus.OK).body(dateService.findOne(sessionUser, dateId));
     }
 
     @PutMapping("/dates/{dateId}")
