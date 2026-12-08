@@ -18,9 +18,10 @@ public class DateController {
 
     @PostMapping("/dates")
     public ResponseEntity<CreateDateResponse> createDate(
+            @SessionAttribute("loginUser") SessionUser sessionUser,
             @RequestBody CreateDateRequest request
     ) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(dateService.save(request));
+        return ResponseEntity.status(HttpStatus.CREATED).body(dateService.save(sessionUser, request));
     }
 
     @GetMapping("/dates")
@@ -28,13 +29,6 @@ public class DateController {
             @SessionAttribute("loginUser") SessionUser sessionUser
             ) {
         return ResponseEntity.status(HttpStatus.OK).body(dateService.findAll(sessionUser));
-    }
-
-    @GetMapping("/users/{userId}/dates")
-    public ResponseEntity<List<GetDatesResponse>> getUserDates(
-            @PathVariable Long userId
-    ) {
-        return ResponseEntity.status(HttpStatus.OK).body(dateService.findUserAll(userId));
     }
 
     @GetMapping("/dates/{dateId}")

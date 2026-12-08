@@ -22,10 +22,13 @@ public class DateService {
     private final UserRepository userRepository;
 
     @Transactional
-    public CreateDateResponse save(CreateDateRequest request) {
-        User user = userRepository.findById(request.getUserId()).orElseThrow(
+    public CreateDateResponse save(SessionUser sessionUser, CreateDateRequest request) {
+        User user = userRepository.findById(sessionUser.getId()).orElseThrow(
                 () -> new UserNotFoundException("존재하지 않는 유저입니다.")
         );
+        if (!sessionUser.getId().equals(request.getUserId())) {
+            throw new UserNotFoundException("로그인 된 유저가 아닙니다.");
+        }
         Date date = new Date(
                 request.getTitle(),
                 request.getContent(),
@@ -42,31 +45,12 @@ public class DateService {
     }
 
     @Transactional(readOnly = true)
-    public List<GetDatesResponse> findUserAll(Long userId) {
-        userRepository.findById(userId).orElseThrow(
-                () -> new UserNotFoundException("존재하지 않는 유저입니다.")
-        );
-        List<Date> dates = dateRepository.findAllByUserIdOrderByModifiedAtDesc(userId);
-        List<GetDatesResponse> list = dates.stream()
-                .map(date -> new GetDatesResponse(
-                        date.getId(),
-                        date.getUser().getName(),
-                        date.getTitle(),
-                        date.getContent(),
-                        date.getCreatedAt(),
-                        date.getModifiedAt()
-                )).toList();
-        return list;
-    }
-
-    @Transactional(readOnly = true)
     public List<GetDatesResponse> findAll(SessionUser sessionUser) {
         Long userId = sessionUser.getId();
         List<Date> dates = dateRepository.findAllByUserIdOrderByModifiedAtDesc(userId);
         return dates.stream()
                 .map(date -> new GetDatesResponse(
                         date.getId(),
-                        date.getUser().getName(),
                         date.getTitle(),
                         date.getContent(),
                         date.getCreatedAt(),
