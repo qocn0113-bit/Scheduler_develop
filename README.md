@@ -35,7 +35,7 @@
 |Response| `200 OK`|
 |Response Body | `id`, `name`, `email`|
 |Error| `400 Bad Request`|
-""
+
 <br><br>
 #### 1.5 유저 수정<br>
 | 항목 | 설명 |
@@ -55,8 +55,8 @@
 |Path Variable| `userId`(Long 필수)|
 |Response| `204 No Content`|
 |Error| `400 Bad Request`|
-<br><br>
 
+<br><br>
 ### 2. 일정 API
 #### 2.1 일정 생성<br>
 | 항목 | 설명 |
