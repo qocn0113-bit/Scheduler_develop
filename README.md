@@ -35,7 +35,7 @@
 |Response| `200 OK`|
 |Response Body | `id`, `name`, `email`|
 |Error| `400 Bad Request`|
-
+""
 <br><br>
 #### 1.5 유저 수정<br>
 | 항목 | 설명 |
