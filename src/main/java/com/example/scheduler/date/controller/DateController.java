@@ -42,17 +42,19 @@ public class DateController {
 
     @PutMapping("/dates/{dateId}")
     public ResponseEntity<UpdateDateResponse> updateDate(
+            @SessionAttribute("loginUser") SessionUser sessionUser,
             @PathVariable Long dateId,
             @RequestBody UpdateDateRequest request
     ) {
-        return ResponseEntity.status(HttpStatus.OK).body(dateService.update(dateId, request));
+        return ResponseEntity.status(HttpStatus.OK).body(dateService.update(sessionUser, dateId, request));
     }
 
     @DeleteMapping("/dates/{dateId}")
     public ResponseEntity<Void> updateDate(
+            @SessionAttribute("loginUser") SessionUser sessionUser,
             @PathVariable Long dateId
     ) {
-        dateService.delete(dateId);
+        dateService.delete(sessionUser, dateId);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 

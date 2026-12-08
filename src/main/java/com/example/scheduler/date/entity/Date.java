@@ -33,5 +33,8 @@ public class Date extends BaseEntity {
         this.title = title;
     }
 
+    public void updateContent(String content) {
+        this.content = content;
 
+    }
 }

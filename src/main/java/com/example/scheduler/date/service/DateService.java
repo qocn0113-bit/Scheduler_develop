@@ -4,6 +4,7 @@ import com.example.scheduler.date.dto.*;
 import com.example.scheduler.date.entity.Date;
 import com.example.scheduler.date.repository.DateRepository;
 import com.example.scheduler.exception.DateNotFoundException;
+import com.example.scheduler.exception.PasswordErrorException;
 import com.example.scheduler.exception.UserNotFoundException;
 import com.example.scheduler.user.dto.SessionUser;
 import com.example.scheduler.user.entity.User;
@@ -75,28 +76,38 @@ public class DateService {
     }
 
     @Transactional
-    public UpdateDateResponse update(Long dateId, UpdateDateRequest request) {
-        Date date = dateRepository.findById(dateId).orElseThrow(
+    public UpdateDateResponse update(
+            SessionUser sessionUser,
+            Long dateId,
+            UpdateDateRequest request
+    ) {
+        Long userId = sessionUser.getId();
+        Date date = dateRepository.findByIdAndUserId(dateId, userId).orElseThrow(
                 () -> new DateNotFoundException("존재하지 않는 일정입니다.")
         );
         if (request.getTitle() != null && !request.getTitle().isBlank()) {
             date.updateTitle(request.getTitle());
         }
-
+        if (request.getContent() != null && !request.getContent().isBlank()) {
+            date.updateContent(request.getContent());
+        }
         return new UpdateDateResponse(
                 date.getId(),
                 date.getTitle(),
-                date.getContent()
+                date.getContent(),
+                date.getCreatedAt(),
+                date.getModifiedAt()
         );
     }
 
     @Transactional
-    public void delete(Long dateId) {
-        boolean existence = dateRepository.existsById(dateId);
-        if (!existence) {
-            throw new DateNotFoundException("존재하지 않는 일정입니다.");
-        }
-        dateRepository.deleteById(dateId);
+    public void delete(SessionUser sessionUser, Long dateId) {
+        Long userId = sessionUser.getId();
+        Date date = dateRepository.findByIdAndUserId(userId, dateId).orElseThrow(
+                () -> new DateNotFoundException("존재하지 않는 일정입니다.")
+        );
+
+        dateRepository.delete(date);
     }
 
 }
