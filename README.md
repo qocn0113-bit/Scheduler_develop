@@ -105,3 +105,6 @@
 |Response| `204 No Content`|
 |Error| `400 Bad Request`|
 
+
+### ERD
+![Scheduler.png](../Pictures/Screenshots/Scheduler.png)
