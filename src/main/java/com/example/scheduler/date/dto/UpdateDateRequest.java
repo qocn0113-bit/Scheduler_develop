@@ -5,7 +5,7 @@ import lombok.Getter;
 @Getter
 public class UpdateDateRequest {
 
-    private String author;
     private String title;
+    private String content;
 
 }

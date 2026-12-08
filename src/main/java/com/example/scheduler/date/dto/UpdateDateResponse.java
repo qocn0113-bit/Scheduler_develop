@@ -6,12 +6,12 @@ import lombok.Getter;
 public class UpdateDateResponse {
 
     private final Long id;
-    private final String author;
     private final String title;
+    private final String content;
 
-    public UpdateDateResponse(Long id, String author, String title) {
+    public UpdateDateResponse(Long id, String title, String content) {
         this.id = id;
-        this.author = author;
         this.title = title;
+        this.content = content;
     }
 }

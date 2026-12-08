@@ -26,7 +26,6 @@ public class DateService {
                 () -> new UserNotFoundException("존재하지 않는 유저입니다.")
         );
         Date date = new Date(
-                request.getAuthor(),
                 request.getTitle(),
                 request.getContent(),
                 user
@@ -34,7 +33,6 @@ public class DateService {
         Date saved = dateRepository.save(date);
         return new CreateDateResponse(
                 saved.getId(),
-                saved.getAuthor(),
                 saved.getTitle(),
                 saved.getContent(),
                 saved.getCreatedAt(),
@@ -51,7 +49,7 @@ public class DateService {
         List<GetDatesResponse> list = dates.stream()
                 .map(date -> new GetDatesResponse(
                         date.getId(),
-                        date.getAuthor(),
+                        date.getUser().getName(),
                         date.getTitle(),
                         date.getContent(),
                         date.getCreatedAt(),
@@ -67,7 +65,7 @@ public class DateService {
             return dates.stream()
                     .map(date -> new GetDatesResponse(
                             date.getId(),
-                            date.getAuthor(),
+                            date.getUser().getName(),
                             date.getTitle(),
                             date.getContent(),
                             date.getCreatedAt(),
@@ -78,7 +76,7 @@ public class DateService {
         List<GetDatesResponse> list = dates.stream()
                 .map(date -> new GetDatesResponse(
                         date.getId(),
-                        date.getAuthor(),
+                        date.getUser().getName(),
                         date.getTitle(),
                         date.getContent(),
                         date.getCreatedAt(),
@@ -94,7 +92,7 @@ public class DateService {
         );
         return new GetDateResponse(
                 date.getId(),
-                date.getAuthor(),
+                date.getUser().getName(),
                 date.getTitle(),
                 date.getContent(),
                 date.getCreatedAt(),
@@ -107,18 +105,14 @@ public class DateService {
         Date date = dateRepository.findById(dateId).orElseThrow(
                 () -> new DateNotFoundException("존재하지 않는 일정입니다.")
         );
-
-        if (request.getAuthor() != null && !request.getAuthor().isBlank()) {
-            date.updateAuthor(request.getAuthor());
-        }
         if (request.getTitle() != null && !request.getTitle().isBlank()) {
             date.updateTitle(request.getTitle());
         }
 
         return new UpdateDateResponse(
                 date.getId(),
-                date.getAuthor(),
-                date.getTitle()
+                date.getTitle(),
+                date.getContent()
         );
     }
 

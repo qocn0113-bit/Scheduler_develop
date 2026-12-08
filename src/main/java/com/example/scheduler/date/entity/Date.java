@@ -16,7 +16,6 @@ public class Date extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String author;
     private String title;
     private String content;
 
@@ -24,15 +23,10 @@ public class Date extends BaseEntity {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    public Date(String author, String title, String content, User user) {
-        this.author = author;
+    public Date(String title, String content, User user) {
         this.title = title;
         this.content = content;
         this.user = user;
-    }
-
-    public void updateAuthor(String author) {
-        this.author = author;
     }
 
     public void updateTitle(String title) {
