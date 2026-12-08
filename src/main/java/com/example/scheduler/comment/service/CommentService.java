@@ -8,9 +8,9 @@ import com.example.scheduler.comment.repository.CommentRepository;
 import com.example.scheduler.date.entity.Date;
 import com.example.scheduler.date.repository.DateRepository;
 import com.example.scheduler.exception.DateNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 

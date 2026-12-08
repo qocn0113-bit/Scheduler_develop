@@ -29,7 +29,7 @@ public class User extends BaseEntity {
         this.name = name;
     }
 
-    public void updateEmail(String email) {
+    public void updateEmail(String email)    {
         this.email = email;
     }
 

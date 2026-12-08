@@ -101,10 +101,16 @@ public class UserService {
     }
 
     @Transactional
-    public void delete(Long userId) {
+    public void delete(Long userId, DeleteUserRequest request) {
         boolean existence = userRepository.existsById(userId);
         if (!existence) {
             throw new UserNotFoundException("존재하지 않는 유저입니다.");
+        }
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new UserNotFoundException("존재하지 않는 유저입니다.")
+        );
+        if (!request.getPassword().equals(user.getPassword())) {
+            throw new PasswordErrorException("비밀번호가 옳지 않습니다.");
         }
         userRepository.deleteById(userId);
     }

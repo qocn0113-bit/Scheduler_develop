@@ -2,6 +2,7 @@ package com.example.scheduler.date.controller;
 
 import com.example.scheduler.date.dto.*;
 import com.example.scheduler.date.service.DateService;
+import com.example.scheduler.user.dto.SessionUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,9 +25,9 @@ public class DateController {
 
     @GetMapping("/dates")
     public ResponseEntity<List<GetDatesResponse>> getDates(
-            @RequestParam(required = false) String author
-    ) {
-        return ResponseEntity.status(HttpStatus.OK).body(dateService.findAll(author));
+            @SessionAttribute("loginUser") SessionUser sessionUser
+            ) {
+        return ResponseEntity.status(HttpStatus.OK).body(dateService.findAll(sessionUser));
     }
 
     @GetMapping("/users/{userId}/dates")

@@ -5,6 +5,7 @@ import com.example.scheduler.date.entity.Date;
 import com.example.scheduler.date.repository.DateRepository;
 import com.example.scheduler.exception.DateNotFoundException;
 import com.example.scheduler.exception.UserNotFoundException;
+import com.example.scheduler.user.dto.SessionUser;
 import com.example.scheduler.user.entity.User;
 import com.example.scheduler.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -59,21 +60,10 @@ public class DateService {
     }
 
     @Transactional(readOnly = true)
-    public List<GetDatesResponse> findAll(String author) {
-        if (author == null || author.isBlank()) {
-            List<Date> dates = dateRepository.findAllByOrderByModifiedAtDesc();
-            return dates.stream()
-                    .map(date -> new GetDatesResponse(
-                            date.getId(),
-                            date.getUser().getName(),
-                            date.getTitle(),
-                            date.getContent(),
-                            date.getCreatedAt(),
-                            date.getModifiedAt()
-                    )).toList();
-        }
-        List<Date> dates = dateRepository.findAllByAuthorOrderByModifiedAtDesc(author);
-        List<GetDatesResponse> list = dates.stream()
+    public List<GetDatesResponse> findAll(SessionUser sessionUser) {
+        Long userId = sessionUser.getId();
+        List<Date> dates = dateRepository.findAllByUserIdOrderByModifiedAtDesc(userId);
+        return dates.stream()
                 .map(date -> new GetDatesResponse(
                         date.getId(),
                         date.getUser().getName(),
@@ -82,7 +72,6 @@ public class DateService {
                         date.getCreatedAt(),
                         date.getModifiedAt()
                 )).toList();
-        return list;
     }
 
     @Transactional(readOnly = true)

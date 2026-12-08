@@ -62,9 +62,10 @@ public class UserController {
 
     @DeleteMapping("/users/{userId}")
     public ResponseEntity<Void> deleteUser(
-            @PathVariable Long userId
+            @PathVariable Long userId,
+            @RequestBody DeleteUserRequest request
     ) {
-        userService.delete(userId);
+        userService.delete(userId, request);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }
