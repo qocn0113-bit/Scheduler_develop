@@ -24,7 +24,7 @@ public class CommentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(commentService.save(request));
     }
 
-    @GetMapping("/dates/{dateId}comments")
+    @GetMapping("/dates/{dateId}/comments")
     public ResponseEntity<List<GetCommentResponse>> getComments(
             @PathVariable Long dateId
     ) {
